@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111522">
+    <meta name="description" content="An interactive, beginner-friendly course that teaches machine learning by letting you experiment.">
+    <title>ML Lab — Learn machine learning by building</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="wordmark" href="#start" aria-label="ML Lab home">
+            <span class="wordmark-icon" aria-hidden="true">m<span>.</span></span>
+            <span>ML <span class="wordmark-muted">LAB</span></span>
+        </a>
+        <div class="topbar-progress" aria-label="Course progress">
+            <span id="progress-label">Your progress · 0 of 5 lessons</span>
+            <div class="progress-track"><span id="progress-fill"></span></div>
+        </div>
+        <button class="reset-button" id="reset-progress" type="button" title="Clear saved lesson progress">Reset</button>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar" aria-label="Course lessons">
+            <p class="sidebar-label">YOUR LEARNING PATH</p>
+            <nav class="lesson-nav">
+                <a class="lesson-link active" href="#start" data-lesson="start"><span class="lesson-index">00</span><span>Start here</span></a>
+                <a class="lesson-link" href="#learning-types" data-lesson="learning-types"><span class="lesson-index">01</span><span>How machines learn</span></a>
+                <a class="lesson-link" href="#regression" data-lesson="regression"><span class="lesson-index">02</span><span>Teach a line</span></a>
+                <a class="lesson-link" href="#classification" data-lesson="classification"><span class="lesson-index">03</span><span>Sort the dots</span></a>
+                <a class="lesson-link" href="#generalization" data-lesson="generalization"><span class="lesson-index">04</span><span>Test your model</span></a>
+                <a class="lesson-link" href="#checkpoint" data-lesson="checkpoint"><span class="lesson-index">05</span><span>Knowledge check</span></a>
+            </nav>
+            <div class="sidebar-note">
+                <span class="note-spark" aria-hidden="true">✳</span>
+                <p>No math degree needed. Just curiosity.</p>
+            </div>
+            <p class="sidebar-local"><span aria-hidden="true"></span> Runs privately in your browser</p>
+        </aside>
+
+        <main id="main-content">
+            <section class="lesson hero-lesson" id="start" data-course-lesson="start">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR FRIENDLY INTRO TO AI</p>
+                    <h1>Machine learning,<br><span>without the mystery.</span></h1>
+                    <p class="hero-description">Teach a computer to spot patterns, make a prediction, and learn from its mistakes. You'll do it yourself—right here.</p>
+                    <a class="primary-button" href="#learning-types">Let's get curious <span aria-hidden="true">→</span></a>
+                    <div class="course-facts">
+                        <span><strong>5</strong> bite-sized lessons</span>
+                        <span><strong>2</strong> hands-on labs</span>
+                        <span><strong>0</strong> setup required</span>
+                    </div>
+                </div>
+                <div class="hero-art" aria-label="Illustration of a tiny model learning from example dots">
+                    <div class="orbit orbit-a"></div>
+                    <div class="orbit orbit-b"></div>
+                    <div class="art-card">
+                        <div class="art-card-top"><span>LEARNING IN PROGRESS</span><span class="live-dot"></span></div>
+                        <div class="art-plot" aria-hidden="true">
+                            <span class="plot-dot dot-one"></span><span class="plot-dot dot-two"></span>
+                            <span class="plot-dot dot-three"></span><span class="plot-dot dot-four"></span>
+                            <span class="plot-dot dot-five"></span><span class="plot-dot dot-six"></span>
+                            <span class="plot-dot dot-seven"></span><span class="plot-dot dot-eight"></span>
+                            <span class="plot-line"></span>
+                        </div>
+                        <div class="art-card-bottom"><span>finding patterns</span><span>•••</span></div>
+                    </div>
+                    <span class="floating-chip chip-pattern">pattern found!</span>
+                    <span class="floating-chip chip-data">data in <span aria-hidden="true">↗</span></span>
+                    <span class="hero-orbit-star" aria-hidden="true">✳</span>
+                </div>
+                <div class="hero-bottom">
+                    <span class="scroll-cue"><span></span> SCROLL TO EXPLORE</span>
+                    <span>LESS THEORY. MORE “OH, I GET IT.”</span>
+                </div>
+            </section>
+
+            <section class="lesson concept-lesson" id="learning-types" data-course-lesson="learning-types">
+                <div class="section-kicker"><span>01</span> THE BIG IDEA</div>
+                <div class="section-heading">
+                    <div>
+                        <h2>So, what is<br><span>machine learning?</span></h2>
+                    </div>
+                    <p>Imagine teaching with examples instead of a giant list of rules. That's the key idea.</p>
+                </div>
+                <div class="analogy-card">
+                    <div class="analogy-icon" aria-hidden="true">🐾</div>
+                    <div>
+                        <p class="card-eyebrow">THE PUPPY TEST</p>
+                        <h3>How would you teach a puppy to fetch?</h3>
+                        <p>You probably wouldn't write a 100-step instruction manual. You'd show it examples, reward useful actions, and let it improve. Machine learning also learns from examples—but there are a few different ways to do that.</p>
+                    </div>
+                    <div class="analogy-flow" aria-label="Examples go in, a model learns, a prediction comes out">
+                        <span>EXAMPLES</span><b aria-hidden="true">→</b><span>MODEL</span><b aria-hidden="true">→</b><span>PREDICTION</span>
+                    </div>
+                </div>
+                <div class="definition-row">
+                    <div class="definition-mark" aria-hidden="true">ML</div>
+                    <p><strong>Machine learning (ML)</strong> is a way of teaching computers to find useful patterns in data, so they can make predictions on examples they haven't seen before.</p>
+                </div>
+                <div class="learning-modes">
+                    <div class="modes-heading">
+                        <p class="card-eyebrow">THREE COMMON WAYS TO LEARN</p>
+                        <p>Different kinds of feedback teach different things.</p>
+                    </div>
+                    <div class="mode-grid">
+                        <article class="mode-card mode-supervised">
+                            <span class="mode-icon" aria-hidden="true">Aa</span>
+                            <h3>Supervised</h3>
+                            <p>Learn from examples that include the right answer (a <strong>label</strong>).</p>
+                            <span class="mode-example">Example: photos labelled “cat”</span>
+                        </article>
+                        <article class="mode-card mode-unsupervised">
+                            <span class="mode-icon" aria-hidden="true">◌</span>
+                            <h3>Unsupervised</h3>
+                            <p>Look for groups or patterns when there are no answer labels.</p>
+                            <span class="mode-example">Example: group similar songs</span>
+                        </article>
+                        <article class="mode-card mode-reinforcement">
+                            <span class="mode-icon" aria-hidden="true">↗</span>
+                            <h3>Reinforcement</h3>
+                            <p>Learn which actions work by receiving rewards or penalties.</p>
+                            <span class="mode-example">Example: learn a game by playing</span>
+                        </article>
+                    </div>
+                </div>
+                <div class="callout"><span aria-hidden="true">💡</span><p><strong>Remember:</strong> The computer isn't “thinking” like a person. It's adjusting a mathematical model to fit patterns in its examples.</p></div>
+                <a class="next-link" href="#regression">Cool. What does learning look like? <span aria-hidden="true">↓</span></a>
+            </section>
+
+            <section class="lesson type-lesson" id="regression" data-course-lesson="regression">
+                <div class="section-kicker"><span>02</span> INTERACTIVE LAB · REGRESSION</div>
+                <div class="section-heading">
+                    <div>
+                        <h2>Teach a line<br><span>to make a guess.</span></h2>
+                    </div>
+                    <p>Can a line learn to predict a plant's height from how many weeks it has grown?</p>
+                </div>
+                <div class="lab-card regression-lab">
+                    <div class="lab-intro">
+                        <div>
+                            <p class="card-eyebrow">YOUR DATASET</p>
+                            <h3>Growth over time</h3>
+                        </div>
+                        <span class="dataset-count"><span class="dataset-dot"></span> 10 plants · sample data</span>
+                    </div>
+                    <div class="regression-layout">
+                        <div class="chart-wrap">
+                            <div class="chart-heading"><span>Plant height (cm)</span><span>Each dot = one example</span></div>
+                            <canvas id="regression-chart" role="img" aria-label="Scatter plot of plant height by weeks grown, with a prediction line.">Interactive regression graph. Adjust the controls to change the prediction line.</canvas>
+                            <div class="axis-labels"><span>0 weeks</span><span>Weeks grown →</span><span>10 weeks</span></div>
+                        </div>
+                        <div class="model-controls">
+                            <p class="card-eyebrow">TUNE YOUR MODEL</p>
+                            <label class="slider-label" for="slope-slider"><span>Growth rate <small>(slope)</small></span><output id="slope-value" for="slope-slider">1.0</output></label>
+                            <input id="slope-slider" type="range" min="0" max="5" step="0.1" value="1">
+                            <p class="control-hint">How much does the plant grow per week?</p>
+                            <label class="slider-label" for="bias-slider"><span>Starting height <small>(bias)</small></span><output id="bias-value" for="bias-slider">0.0 cm</output></label>
+                            <input id="bias-slider" type="range" min="-2" max="12" step="0.5" value="0">
+                            <p class="control-hint">Where does the line start at week zero?</p>
+                            <div class="loss-display"><span>MODEL ERROR <small>(mean squared error)</small></span><strong id="loss-value">—</strong></div>
+                            <button class="secondary-button" id="train-step" type="button">Take one learning step <span aria-hidden="true">↗</span></button>
+                            <button class="text-button" id="reset-regression" type="button">Reset the model</button>
+                        </div>
+                    </div>
+                    <div class="lab-takeaway"><span aria-hidden="true">🧠</span><p><strong>Try this:</strong> Move the sliders. Watch the blue line and error change. Then take a learning step—the model nudges its settings toward a better fit.</p></div>
+                </div>
+                <div class="vocab-grid">
+                    <div><span class="vocab-term">FEATURE</span><p>The input you give the model. Here, it's <em>weeks grown</em>.</p></div>
+                    <div><span class="vocab-term">LABEL</span><p>The example answer the model should learn. Here, it's <em>plant height</em>.</p></div>
+                    <div><span class="vocab-term">LOSS</span><p>A score for how far predictions are from the examples. Lower is better.</p></div>
+                </div>
+                <a class="next-link" href="#classification">A line predicts numbers. What about categories? <span aria-hidden="true">↓</span></a>
+            </section>
+
+            <section class="lesson classification-lesson" id="classification" data-course-lesson="classification">
+                <div class="section-kicker"><span>03</span> INTERACTIVE LAB · CLASSIFICATION</div>
+                <div class="section-heading">
+                    <div>
+                        <h2>Sort the dots.<br><span>Make a prediction.</span></h2>
+                    </div>
+                    <p>Let's classify a new dot by looking at its nearby neighbors. This method is called k-nearest neighbors.</p>
+                </div>
+                <div class="lab-card classification-lab">
+                    <div class="lab-intro">
+                        <div><p class="card-eyebrow">A TINY CLASSIFIER</p><h3>Which group is it closest to?</h3></div>
+                        <span class="dataset-count">Move the gold dot</span>
+                    </div>
+                    <div class="classification-layout">
+                        <div class="chart-wrap classification-chart-wrap">
+                            <canvas id="classification-chart" role="img" aria-label="Interactive scatter plot with green and purple example dots and a gold query dot.">Interactive nearest-neighbor graph. Move the query sliders to see which group is closest.</canvas>
+                            <div class="chart-legend"><span><i class="legend-dot group-mint"></i> MINT group</span><span><i class="legend-dot group-lilac"></i> LILAC group</span><span><i class="legend-dot group-query"></i> NEW DOT</span></div>
+                        </div>
+                        <div class="model-controls classification-controls">
+                            <p class="card-eyebrow">TRY A NEW EXAMPLE</p>
+                            <label class="slider-label" for="query-x"><span>Position <small>(left ↔ right)</small></span><output id="query-x-value" for="query-x">50</output></label>
+                            <input id="query-x" type="range" min="0" max="100" step="1" value="50">
+                            <label class="slider-label" for="query-y"><span>Position <small>(down ↔ up)</small></span><output id="query-y-value" for="query-y">50</output></label>
+                            <input id="query-y" type="range" min="0" max="100" step="1" value="50">
+                            <label class="slider-label" for="neighbors-slider"><span>Neighbors to check <small>(k)</small></span><output id="neighbors-value" for="neighbors-slider">3</output></label>
+                            <input id="neighbors-slider" type="range" min="1" max="7" step="2" value="3">
+                            <div class="prediction-card"><span>MY PREDICTION</span><strong id="class-prediction">—</strong><small id="class-reason">Move the gold dot to explore.</small></div>
+                        </div>
+                    </div>
+                    <div class="lab-takeaway"><span aria-hidden="true">🧠</span><p><strong>Why does k matter?</strong> With 1 neighbor, one unusual point can sway the answer. With more neighbors, the model listens to a wider neighborhood. Try changing k and moving the gold dot.</p></div>
+                </div>
+                <div class="definition-row compact-definition">
+                    <div class="definition-mark" aria-hidden="true">↗</div>
+                    <p><strong>Regression</strong> predicts a number (like height or price). <strong>Classification</strong> picks a category (like mint or lilac). Same learning idea, different kind of answer.</p>
+                </div>
+                <a class="next-link" href="#generalization">Looks good on examples. Is that enough? <span aria-hidden="true">↓</span></a>
+            </section>
+
+            <section class="lesson generalization-lesson" id="generalization" data-course-lesson="generalization">
+                <div class="section-kicker"><span>04</span> THE IMPORTANT BIT</div>
+                <div class="section-heading">
+                    <div>
+                        <h2>Don't just memorize.<br><span>Learn to generalize.</span></h2>
+                    </div>
+                    <p>A useful model works on fresh examples—not only the ones it practiced on.</p>
+                </div>
+                <div class="split-visual">
+                    <div class="split-card train-card">
+                        <span class="split-icon" aria-hidden="true">🧩</span>
+                        <span class="card-eyebrow">TRAINING DATA</span>
+                        <h3>Practice questions</h3>
+                        <p>Examples the model is allowed to learn from. Think of these as the textbook and practice problems.</p>
+                        <div class="mini-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="split-arrow" aria-hidden="true">→</div>
+                    <div class="split-card test-card">
+                        <span class="split-icon" aria-hidden="true">🔎</span>
+                        <span class="card-eyebrow">TEST DATA</span>
+                        <h3>A fresh pop quiz</h3>
+                        <p>Examples saved until the end. They check whether the model learned a pattern, not just memorized answers.</p>
+                        <div class="mini-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                </div>
+                <div class="callout"><span aria-hidden="true">⚠️</span><p><strong>Overfitting</strong> is when a model memorizes its practice data so closely that it performs badly on new examples. A model that gets every practice question right can still fail the pop quiz.</p></div>
+                <div class="takeaway-strip"><span>THE GOLDEN RULE</span><strong>Keep test data separate. Never let the model peek at the answers.</strong></div>
+                <a class="next-link" href="#checkpoint">Ready to see what stuck? <span aria-hidden="true">↓</span></a>
+            </section>
+
+            <section class="lesson quiz-lesson" id="checkpoint" data-course-lesson="checkpoint">
+                <div class="section-kicker"><span>05</span> YOUR KNOWLEDGE CHECK</div>
+                <div class="section-heading">
+                    <div>
+                        <h2>Three quick ones.<br><span>You’ve got this.</span></h2>
+                    </div>
+                    <p>No pressure. Pick an answer for each question and check what you learned.</p>
+                </div>
+                <form id="quiz-form" class="quiz-card">
+                    <fieldset class="quiz-question" data-answer="b">
+                        <legend><span>01</span> What does a machine-learning model learn from?</legend>
+                        <label><input type="radio" name="q1" value="a"><span>A list of rules someone wrote for every possible situation.</span></label>
+                        <label><input type="radio" name="q1" value="b"><span>Examples in data that help it find patterns.</span></label>
+                        <label><input type="radio" name="q1" value="c"><span>Nothing—it makes up answers randomly.</span></label>
+                        <p class="quiz-explanation" hidden></p>
+                    </fieldset>
+                    <fieldset class="quiz-question" data-answer="a">
+                        <legend><span>02</span> Which is a classification problem?</legend>
+                        <label><input type="radio" name="q2" value="a"><span>Predicting if an email is spam or not spam.</span></label>
+                        <label><input type="radio" name="q2" value="b"><span>Predicting tomorrow's temperature in degrees.</span></label>
+                        <label><input type="radio" name="q2" value="c"><span>Measuring how tall a plant grew this week.</span></label>
+                        <p class="quiz-explanation" hidden></p>
+                    </fieldset>
+                    <fieldset class="quiz-question" data-answer="c">
+                        <legend><span>03</span> Why keep test data separate from training data?</legend>
+                        <label><input type="radio" name="q3" value="a"><span>It makes the model train faster.</span></label>
+                        <label><input type="radio" name="q3" value="b"><span>It gives the model extra practice examples.</span></label>
+                        <label><input type="radio" name="q3" value="c"><span>It checks whether the model works on examples it hasn't seen.</span></label>
+                        <p class="quiz-explanation" hidden></p>
+                    </fieldset>
+                    <div class="quiz-actions">
+                        <button class="primary-button" type="submit">Check my answers <span aria-hidden="true">→</span></button>
+                        <p class="quiz-result" id="quiz-result" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
+                <div class="finish-card" id="finish-card" hidden>
+                    <span aria-hidden="true">🎉</span>
+                    <div><p class="card-eyebrow">YOU DID THE THING</p><h3>Your ML journey has started.</h3><p>You learned the basics, trained a line, explored classification, and met the all-important test set. That's real progress.</p></div>
+                </div>
+                <div class="next-steps">
+                    <p class="card-eyebrow">KEEP THE CURIOSITY GOING</p>
+                    <a href="#start" class="next-link">Run through the labs again <span aria-hidden="true">↺</span></a>
+                    <p>This course works entirely on this device. Your completed lessons are saved in this browser; nothing is sent to a server.</p>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <a class="wordmark" href="#start"><span class="wordmark-icon" aria-hidden="true">m<span>.</span></span><span>ML <span class="wordmark-muted">LAB</span></span></a>
+                <p>Made for curious humans. Works offline after opening.</p>
+                <a href="#start">Back to top ↑</a>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
